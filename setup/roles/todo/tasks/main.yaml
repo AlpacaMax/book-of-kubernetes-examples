@@ -6,7 +6,7 @@
 
 - name: python prerequisites
   pip:
-    name: openshift
+    name: kubernetes
 
 - name: manifests directory
   ansible.builtin.file:

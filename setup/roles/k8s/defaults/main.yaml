@@ -10,6 +10,7 @@ k8s_postgresql_operator: none
 k8s_postgresql_operator_namespace: default
 
 k8s_version: 1.28.0
+k8s_repo: "https://pkgs.k8s.io/core:/stable:/v{{ k8s_version.split('.')[:2] | join('.') }}/deb/"
 calico_version: 3.27.2
 k8s_longhorn_version: 1.6.0
 metrics_server_version: 0.7.0

@@ -1,6 +1,16 @@
-export VERSION=1.20
-export OS=xUbuntu_20.04
+export VERSION=v1.37
 export ROOT=https://download.opensuse.org/repositories
-export REPO=$ROOT/devel:/kubic:/libcontainers:/stable
+export REPO=$ROOT/isv:/cri-o:/stable:/$VERSION/deb
 
-export CRICTL_URL=https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.20.0/crictl-v1.20.0-linux-amd64.tar.gz
+export CRICTL_URL=https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.37.0/crictl-v1.37.0-linux-amd64.tar.gz
+
+# The Kubic repository used in the book has been retired, and the
+# `cri-o-runc` package no longer exists. To install CRI-O, run these
+# commands instead of the repository and install commands in the book:
+#
+#   source /opt/crio-ver
+#   mkdir -p /etc/apt/keyrings
+#   curl -fsSL $REPO/Release.key | gpg --dearmor -o /etc/apt/keyrings/cri-o.gpg
+#   echo "deb [signed-by=/etc/apt/keyrings/cri-o.gpg] $REPO/ /" > /etc/apt/sources.list.d/cri-o.list
+#   apt update && apt install -y cri-o
+#   systemctl enable --now crio

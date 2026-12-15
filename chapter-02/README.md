@@ -6,6 +6,13 @@ This folder provides the examples for the chapter "Process Isolation".
 
 Be sure to start by following the instructions in the `setup` folder.
 
+## Installing CRI-O
+
+The CRI-O package repository used in the book (Kubic) has been retired.
+The `/opt/crio-ver` file on the VM sets the variables for the current
+CRI-O repository, and its comments list the commands to use in place of
+the book's repository and install commands.
+
 ## Running in AWS
 
 Start by provisioning:

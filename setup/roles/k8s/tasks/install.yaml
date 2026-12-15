@@ -34,18 +34,21 @@
 
 - name: python prerequisites
   pip:
-    name: openshift
+    name: kubernetes
 
-- name: gpg key
-  ansible.builtin.apt_key:
-    url: https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key
-    state: present
+- name: remove legacy kubernetes repository
+  ansible.builtin.file:
+    path: /etc/apt/sources.list.d/kubernetes.list
+    state: absent
 
-- name: repository
-  ansible.builtin.apt_repository:
-    repo: deb https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /
+- name: kubernetes repository
+  ansible.builtin.deb822_repository:
+    name: kubernetes
+    types: deb
+    uris: "{{ k8s_repo }}"
+    suites: /
+    signed_by: "{{ k8s_repo }}Release.key"
     state: present
-    filename: kubernetes
 
 - name: install
   ansible.builtin.apt:

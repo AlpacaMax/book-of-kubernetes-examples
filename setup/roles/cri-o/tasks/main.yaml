@@ -1,26 +1,25 @@
 ---
-- name: gpg key
-  ansible.builtin.apt_key:
-    url: "{{ crio_repo }}/{{ crio_os }}/Release.key"
-    state: present
-
-- name: kubic repository
-  ansible.builtin.apt_repository:
-    repo: "deb {{ crio_repo }}/{{ crio_os }}/ /"
-    state: present
-    filename: kubic
+- name: remove legacy kubic repositories
+  ansible.builtin.file:
+    path: "/etc/apt/sources.list.d/{{ item }}"
+    state: absent
+  loop:
+    - kubic.list
+    - kubic.sources
+    - kubic.cri-o.list
 
 - name: cri-o repository
-  ansible.builtin.apt_repository:
-    repo: "deb {{ crio_repo }}:/cri-o:/{{ crio_version }}/{{ crio_os }}/ /"
+  ansible.builtin.deb822_repository:
+    name: cri-o
+    types: deb
+    uris: "{{ crio_repo }}"
+    suites: /
+    signed_by: "{{ crio_repo }}Release.key"
     state: present
-    filename: kubic.cri-o
 
 - name: install
   ansible.builtin.apt:
-    name:
-      - cri-o
-      - cri-o-runc
+    name: cri-o
     update_cache: yes
 
 - name: skopeo
